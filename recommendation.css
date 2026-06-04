@@ -1,0 +1,89 @@
+body{
+    background-color: #F5F5DC;
+    margin: 0;
+    font-size: 1.5rem;
+
+}
+  ul{
+    display:inline-block;
+    padding-left:75vw;
+  }
+  li{
+    display:inline;
+    list-style-type: none;
+  }
+  a{
+    text-decoration: none;
+    color: #e8d1a7;
+    padding: .8rem;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  a:hover{
+    padding: 1rem;
+    color:#9d9167 ;
+  }
+  nav{
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    background-color: #442D1C;
+    margin-bottom: 2rem;
+  }
+.bookimgcolumn{
+    display: flex;
+}
+.infocolumn{
+    padding: 1rem;
+    display: flex;
+    margin: 2rem;
+    width: 63%;
+}
+
+.books{
+    display: flex;
+    border: 2px #442d1d  solid;
+    border-radius: 8px;
+    margin: 2rem;
+    color:#333 ;
+    margin: 3rem;
+
+}
+img{
+    border-radius: 8px ;
+}
+.addbtn{
+    color: #442d1d;
+    align-self:self-end;
+    font-size:.8rem;
+    border: #442d1d 2px solid;
+    margin: 1rem;
+    border-radius: 3px;
+
+} 
+button {
+    background-color: #F5F5DC;
+    border: none;
+}
+
+button:hover{
+    color: #9d9167;
+    cursor:pointer;
+}
+.read a:hover{
+  color: #9d9167;
+  cursor:pointer;
+}
+.message{
+    color: #000;
+}
+.footer{
+    background-color: #442D1C;
+    height: 5rem ;
+    font-size: 2rem;
+    padding-left: 15vw;     
+    padding-top: 2rem;
+    margin-top: 6rem;
+    color: #9d9167;
+    font-weight: 700;
+  }
