@@ -1,4 +1,3 @@
-
 <?php
 session_start(); 
 
@@ -13,19 +12,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['UserName'], $_POST['E
     $email = mysqli_real_escape_string($conn, $_POST['Email']);
     $password = mysqli_real_escape_string($conn, $_POST['password']);
 
-    $query = "SELECT user_ID, UserName FROM sign_in WHERE UserName='$username' AND Email='$email' AND password='$password'";
-    $result = mysqli_query($conn, $query);
+    // First check if username exists
+    $checkUser = "SELECT user_ID, UserName, Email, password FROM sign_in WHERE UserName='$username'";
+    $userResult = mysqli_query($conn, $checkUser);
 
-    if ($result && mysqli_num_rows($result) > 0) {
-        $row = mysqli_fetch_assoc($result);
+    if (mysqli_num_rows($userResult) == 0) {
+        // Username not found
+        echo "<script>alert('Username not found. Please sign up.');</script>";
+    } else {
+        // Username exists, now check email
+        $userRow = mysqli_fetch_assoc($userResult);
+        
+        if ($userRow['Email'] !== $email) {
+            // Email doesn't match the username
+            echo "<script>alert('Email does not match this username.');</script>";
+        } elseif ($userRow['password'] !== $password) {
+            // Password is incorrect
+            echo "<script>alert('Incorrect password. Please try again.');</script>";
+        } else {
+            // All credentials correct - login success
+            $_SESSION["User_ID"] = $userRow['user_ID'];
+            $_SESSION['Username'] = $userRow['UserName'];
+            $_SESSION['signed_up'] = true;
 
-        $_SESSION["User_ID"] = $row['user_ID'];
-        $_SESSION['Username'] = $row['UserName'];
-        $_SESSION['signed_up'] = true;
-
-        header("Location: Homepage.php");
-        exit;
-    } 
+            header("Location: Homepage.php");
+            exit;
+        }
+    }
 }
 
 mysqli_close($conn);
@@ -39,7 +52,7 @@ mysqli_close($conn);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="icon" href="icon.png" sizes="64x64" type="image/png">
-        <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="design.css">
 </head>
 <body>
     <div class="container">
@@ -69,11 +82,11 @@ mysqli_close($conn);
                 </div>
                 <input type="submit" class="submit-btn" value="Log In">
                 <div class="switch-text">
-                    <p>Don't have an account? <a href="http://localhost/the_lost_chapter/sign_up.php">Sign up</a></p>
+                    <p>Don't have an account? <a href="sign_up.php">Sign up</a></p>
+                    <p style="margin-top: 0.5rem"><a href="changepassword.php">Change Password</a></p>
                 </div>
             </form>
         </div>
     </div>
-    </body>
-    </html>
-    
+</body>
+</html>
